@@ -1801,6 +1801,29 @@ select {
     }
 }
 
+/* Footer Address */
+.footer-address {
+    color: var(--color-gray-400);
+    font-size: var(--text-sm);
+}
+
+.footer-address p {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.footer-address i {
+    width: 16px;
+    height: 16px;
+}
+
+@media (max-width: 768px) {
+    .footer-address p {
+        justify-content: center;
+    }
+}
+
 /* ==================== LEGAL PAGES ==================== */
 .legal-content h2 {
     font-size: var(--text-xl);
@@ -2166,4 +2189,245 @@ select {
         display: block !important;
         page-break-after: always;
     }
+}
+
+/* ==================== FLOATING CONTACT BUTTONS ==================== */
+.floating-buttons {
+    position: fixed;
+    bottom: var(--space-6);
+    right: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    z-index: var(--z-fixed);
+}
+
+.floating-btn {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    box-shadow: var(--shadow-lg);
+    transition: all var(--transition-base);
+}
+
+.floating-btn:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow-xl);
+}
+
+.whatsapp-btn {
+    background: #25D366;
+}
+
+.whatsapp-btn:hover {
+    background: #128C7E;
+}
+
+.email-btn {
+    background: var(--color-accent);
+}
+
+.email-btn:hover {
+    background: var(--color-accent-hover);
+}
+
+.floating-btn i,
+.floating-btn svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* ==================== REVIEWS SECTION ==================== */
+.reviews-section {
+    background: var(--color-white);
+}
+
+.reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-6);
+}
+
+.review-card {
+    background: var(--color-soft-white);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    box-shadow: var(--shadow-md);
+    transition: all var(--transition-base);
+    border: 1px solid var(--color-gray-200);
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-xl);
+}
+
+.review-stars {
+    color: #F59E0B;
+    margin-bottom: var(--space-4);
+    display: flex;
+    gap: 2px;
+}
+
+.review-text {
+    color: var(--color-gray-600);
+    line-height: 1.7;
+    margin-bottom: var(--space-4);
+    font-style: italic;
+}
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.review-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    background: linear-gradient(135deg, var(--color-accent), #6366f1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-white);
+    font-weight: 600;
+    font-size: var(--text-lg);
+}
+
+.review-info h4 {
+    font-size: var(--text-base);
+    font-weight: 600;
+    color: var(--color-primary);
+    margin-bottom: 2px;
+}
+
+.review-info p {
+    font-size: var(--text-sm);
+    color: var(--color-gray-500);
+}
+
+/* ==================== ADDITIONAL MOBILE RESPONSIVENESS ==================== */
+@media (max-width: 480px) {
+
+    /* Prevent horizontal overflow */
+    html,
+    body {
+        overflow-x: hidden;
+        max-width: 100vw;
+    }
+
+    /* Reviews Grid */
+    .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+    }
+
+    .review-card {
+        padding: var(--space-4);
+    }
+
+    .review-text {
+        font-size: var(--text-sm);
+    }
+
+    /* Floating buttons - smaller on very small screens */
+    .floating-buttons {
+        bottom: var(--space-4);
+        right: var(--space-4);
+    }
+
+    .floating-btn {
+        width: 48px;
+        height: 48px;
+    }
+
+    .floating-btn i,
+    .floating-btn svg {
+        width: 20px;
+        height: 20px;
+    }
+
+    /* Hero adjustments */
+    .hero-subtitle {
+        font-size: var(--text-base);
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    /* Portfolio slider on very small screens */
+    .portfolio-slider {
+        padding: var(--space-3);
+    }
+
+    .slide-content {
+        padding: var(--space-3);
+    }
+
+    .slide-content h3 {
+        font-size: var(--text-base);
+    }
+
+    .slide-content p {
+        font-size: var(--text-sm);
+    }
+
+    /* Quote calculator */
+    .quote-calculator-wrapper {
+        padding: var(--space-4);
+    }
+
+    /* Contact items */
+    .contact-item {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .contact-icon {
+        margin-bottom: var(--space-2);
+    }
+
+    /* Footer */
+    .footer-social {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* Medium screens (tablets) */
+@media (min-width: 481px) and (max-width: 768px) {
+    .reviews-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .review-card {
+        padding: var(--space-5);
+    }
+}
+
+/* Ensure images don't overflow */
+img,
+video,
+iframe {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Ensure forms don't overflow */
+input,
+textarea,
+select {
+    max-width: 100%;
+    box-sizing: border-box;
 }

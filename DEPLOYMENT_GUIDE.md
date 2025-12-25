@@ -91,6 +91,9 @@ Number of Pages: {{num_pages}}
 Selected Features:
 {{features}}
 
+Project Description:
+{{project_description}}
+
 ----------------------------
 ESTIMATED TOTAL: {{total}}
 ----------------------------
@@ -100,6 +103,7 @@ This quote is valid for 30 days.
 To proceed, reply to this email or contact us at:
 - Email: contact@vellon.com
 - Phone: +234 XXX XXX XXXX
+- WhatsApp: wa.me/234XXXXXXXXXX
 
 Best regards,
 VELLON Team
@@ -156,6 +160,7 @@ function sendQuoteToClient(quoteData) {
         site_type: quoteData.siteType,
         num_pages: quoteData.numPages,
         features: quoteData.features.join('\n• '),
+        project_description: quoteData.projectDescription || 'Not provided',
         total: '₦' + quoteData.total.toLocaleString()
     });
 }
@@ -229,3 +234,92 @@ function initContactForm() {
 **Need more emails?**
 - Free tier: 200 emails/month
 - Paid plans available at emailjs.com
+
+---
+
+## Part 3: Professional Email Setup (Optional)
+
+### Option A: Cloudflare Email Routing (Free)
+
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com) → Your Domain
+2. Click **Email** → **Email Routing**
+3. Click **Get started**
+4. Add destination email (your Gmail, etc.)
+5. Create routing rules:
+   - `contact@vellon.com` → your personal email
+   - `hello@vellon.com` → your personal email
+   - Catch-all → your personal email
+6. Add the required MX records
+
+### Option B: Zoho Mail (Free for 1 user)
+
+1. Go to [Zoho Mail](https://www.zoho.com/mail/zohomail-pricing.html)
+2. Sign up for Free plan
+3. Add your domain
+4. Verify domain ownership via DNS
+5. Add MX, SPF, and DKIM records:
+   ```
+   MX: mx.zoho.com (priority 10)
+   MX: mx2.zoho.com (priority 20)
+   SPF: v=spf1 include:zoho.com ~all
+   ```
+6. Create email accounts: `contact@vellon.com`, `hello@vellon.com`
+
+### Option C: Google Workspace (Paid - $6/user/month)
+
+1. Go to [Google Workspace](https://workspace.google.com)
+2. Sign up with your domain
+3. Add MX records as instructed
+4. Full Gmail experience with your domain
+
+---
+
+## Part 4: Update Contact Email in Website
+
+After setting up professional email, update these files:
+
+### index.html
+1. Find the floating email button:
+   ```html
+   <a href="mailto:hello@vellon.com" ...>
+   ```
+2. Update to your actual email
+
+3. Find contact details section:
+   ```html
+   <p>hello@vellon.com</p>
+   ```
+4. Update to your actual email
+
+### app.js (if using EmailJS)
+Update the email template to send from your domain.
+
+---
+
+## DNS Records Quick Reference
+
+| Record Type | Name | Value | Purpose |
+|-------------|------|-------|---------|
+| MX | @ | (varies by provider) | Email routing |
+| TXT | @ | v=spf1 include:... ~all | Email authentication |
+| CNAME | em._domainkey | (provided by email service) | DKIM signing |
+| TXT | _dmarc | v=DMARC1; p=none | DMARC policy |
+
+---
+
+## WhatsApp Business Setup
+
+1. **Update WhatsApp Number** in `index.html`:
+   ```html
+   <a href="https://wa.me/234XXXXXXXXXX" ...>
+   ```
+   Replace `234XXXXXXXXXX` with your Nigerian phone number (without +)
+
+2. **WhatsApp Business App** (Recommended):
+   - Download from Play Store/App Store
+   - Set up business profile
+   - Add catalog, business hours, etc.
+
+3. **WhatsApp Business API** (For larger businesses):
+   - Apply at [WhatsApp Business](https://business.whatsapp.com)
+   - Integrate with CRM systems
