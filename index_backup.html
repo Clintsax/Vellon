@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="VELLON - We Build & Scale Digital Solutions. Software Development, SEO, Server Optimization, and more.">
+    <meta name="keywords"
+        content="software development, web development, SEO, server optimization, digital solutions, VELLON">
+    <meta name="author" content="VELLON">
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="VELLON - Digital Solutions & Software Development">
+    <meta property="og:description"
+        content="We Build & Scale Digital Solutions. Software Development, SEO, Server Optimization.">
+    <meta property="og:type" content="website">
+
+    <title>VELLON - We Build & Scale Digital Solutions</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="nav-logo">
+                <div class="logo-icon"></div>
+                <span>VELLON</span>
+            </a>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link active" data-page="home">Home</a></li>
+                <li><a href="#about" class="nav-link" data-page="about">About</a></li>
+                <li><a href="#services" class="nav-link" data-page="services">Services</a></li>
+                <li><a href="#portfolio" class="nav-link" data-page="portfolio">Portfolio</a></li>
+                <li><a href="#contact" class="nav-link" data-page="contact">Contact</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="main-content" id="main-content">
+
+        <!-- ==================== HOME PAGE ==================== -->
+        <section class="page page-active" id="page-home" data-page="home">
+
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-bg">
+                    <div class="hero-particles"></div>
+                </div>
+                <div class="hero-content">
+                    <h1 class="hero-title">We Build & Scale Digital Solutions</h1>
+                    <p class="hero-subtitle">Software Development • SEO • Server Optimization</p>
+                    <div class="hero-buttons">
+                        <a href="#contact" class="btn btn-primary">Start a Project</a>
+                        <a href="#portfolio" class="btn btn-secondary">View Our Work</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Snippet Section -->
+            <section class="section section-light" id="about-snippet">
+                <div class="container">
+                    <h2 class="section-title">About VELLON</h2>
+                    <div class="about-grid">
+                        <div class="about-col">
+                            <p>VELLON is a premium, performance-driven engineering partner specializing in building
+                                digital solutions that scale. We combine technical expertise with strategic thinking to
+                                deliver exceptional results.</p>
+                            <p>Our approach is rooted in engineering best practices, ensuring every project is built for
+                                reliability, speed, and long-term success.</p>
+                        </div>
+                        <div class="about-col">
+                            <p>From startups to established enterprises, we help organizations transform their digital
+                                presence with cutting-edge technology and innovative solutions.</p>
+                            <p>We don't just build websites—we engineer digital experiences that drive growth and create
+                                lasting impact for your business.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Services Section -->
+            <section class="section section-dark" id="services-section">
+                <div class="container">
+                    <h2 class="section-title">Our Services</h2>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i data-lucide="code-2"></i>
+                            </div>
+                            <h3>Software Development</h3>
+                            <p>Custom software solutions tailored to your specific business needs and requirements.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i data-lucide="globe"></i>
+                            </div>
+                            <h3>Web Development</h3>
+                            <p>Modern, responsive websites and web applications built with the latest technologies.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i data-lucide="search"></i>
+                            </div>
+                            <h3>SEO Management</h3>
+                            <p>Data-driven SEO strategies to improve visibility and drive organic traffic.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i data-lucide="server"></i>
+                            </div>
+                            <h3>Server Optimization</h3>
+                            <p>Performance tuning and infrastructure optimization for maximum efficiency.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i data-lucide="palette"></i>
+                            </div>
+                            <h3>Graphic Design</h3>
+                            <p>Creative visual solutions that communicate your brand's message effectively.</p>
+                        </div>
+                        <div class="service-card">
+                            <div class="service-icon">
+                                <i data-lucide="message-circle"></i>
+                            </div>
+                            <h3>Consultation</h3>
+                            <p>Strategic technical consulting to guide your digital transformation journey.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Portfolio Slider Section -->
+            <section class="section section-light" id="portfolio-slider-section">
+                <div class="container">
+                    <h2 class="section-title">Our Work</h2>
+                    <div class="portfolio-slider">
+                        <button class="slider-arrow slider-prev" aria-label="Previous">
+                            <i data-lucide="chevron-left"></i>
+                        </button>
+                        <div class="slider-container">
+                            <div class="slider-track" id="slider-track">
+                                <!-- Slides populated by JavaScript -->
+                            </div>
+                        </div>
+                        <button class="slider-arrow slider-next" aria-label="Next">
+                            <i data-lucide="chevron-right"></i>
+                        </button>
+                    </div>
+                    <div class="slider-dots" id="slider-dots"></div>
+                    <div class="text-center mt-4">
+                        <a href="#portfolio" class="btn btn-primary">View More Projects</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quote Calculator Section -->
+            <section class="section section-dark" id="quote-section">
+                <div class="container">
+                    <h2 class="section-title">Get an Instant Quote</h2>
+                    <p class="section-subtitle">Calculate your project cost in Nigerian Naira (₦)</p>
+                    <div class="quote-calculator-wrapper">
+                        <form id="quote-calculator" class="quote-calculator">
+                            <div class="quote-options">
+                                <div class="form-group">
+                                    <label for="siteType">Type of Website</label>
+                                    <select name="siteType" id="siteType">
+                                        <option value="landing">Landing Page</option>
+                                        <option value="business" selected>Business Website</option>
+                                        <option value="ecommerce">E-Commerce Store</option>
+                                        <option value="webapp">Web Application</option>
+                                        <option value="custom">Custom Solution</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="numPages">Number of Pages</label>
+                                    <input type="number" name="numPages" id="numPages" value="5" min="1" max="50">
+                                    <small>First 5 pages included in base price</small>
+                                </div>
+                                <div class="form-group features-group">
+                                    <label>Additional Features</label>
+                                    <div class="checkbox-grid">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="adminDashboard">
+                                            <span>Admin Dashboard</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="userDashboard">
+                                            <span>User Dashboard</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="paymentGateway">
+                                            <span>Payment Integration</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="seoOptimization">
+                                            <span>SEO Optimization</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="analytics">
+                                            <span>Analytics Dashboard</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="emailIntegration">
+                                            <span>Email Integration</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="socialAuth">
+                                            <span>Social Login</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="liveChat">
+                                            <span>Live Chat</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quote-result" id="quote-result">
+                                <!-- Quote result populated by JavaScript -->
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Why Choose Us Section -->
+            <section class="section section-dark" id="why-section">
+                <div class="container">
+                    <div class="why-grid">
+                        <div class="why-content">
+                            <h2 class="section-title text-left">Why Choose VELLON</h2>
+                            <ul class="why-list">
+                                <li>
+                                    <i data-lucide="check-circle"></i>
+                                    <span>Performance & speed optimized</span>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle"></i>
+                                    <span>SEO-first approach</span>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle"></i>
+                                    <span>Scalable architecture</span>
+                                </li>
+                                <li>
+                                    <i data-lucide="check-circle"></i>
+                                    <span>Security best practices</span>
+                                </li>
+                            </ul>
+                            <div class="cta-text">
+                                <h3>Ready to build something powerful?</h3>
+                                <p>Let's turn your idea into a high performance digital product.</p>
+                            </div>
+                        </div>
+                        <div class="contact-form-wrapper">
+                            <h3>Get in Touch</h3>
+                            <form class="contact-form" id="contact-form-home">
+                                <div class="form-group">
+                                    <input type="text" name="name" placeholder="Name" required>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" name="email" placeholder="Email" required>
+                                </div>
+                                <div class="form-group">
+                                    <textarea name="message" placeholder="Message" rows="4" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </section>
+        <!-- End Home Page -->
+
+        <!-- ==================== ABOUT PAGE ==================== -->
+        <section class="page" id="page-about" data-page="about">
+            <div class="page-header">
+                <div class="container">
+                    <h1>About VELLON</h1>
+                    <p>Building Digital Excellence Since Day One</p>
+                </div>
+            </div>
+
+            <section class="section section-light">
+                <div class="container">
+                    <div class="about-full">
+                        <div class="about-story">
+                            <h2>Our Story</h2>
+                            <p>VELLON was founded with a clear mission: to help businesses thrive in the digital age
+                                through exceptional engineering and strategic thinking. We believe that great software
+                                isn't just about code—it's about understanding problems deeply and crafting solutions
+                                that make a real difference.</p>
+                            <p>Our team brings together expertise in software development, web technologies, SEO, server
+                                optimization, and design to deliver comprehensive digital solutions. We've worked with
+                                startups launching their first products, established businesses seeking digital
+                                transformation, and enterprises requiring robust, scalable systems.</p>
+                        </div>
+
+                        <div class="values-section">
+                            <h2>Our Core Values</h2>
+                            <div class="values-grid">
+                                <div class="value-card">
+                                    <div class="value-icon">
+                                        <i data-lucide="target"></i>
+                                    </div>
+                                    <h3>Excellence</h3>
+                                    <p>We pursue the highest standards in everything we do, from code quality to client
+                                        communication.</p>
+                                </div>
+                                <div class="value-card">
+                                    <div class="value-icon">
+                                        <i data-lucide="lightbulb"></i>
+                                    </div>
+                                    <h3>Innovation</h3>
+                                    <p>We embrace new technologies and creative approaches to solve complex challenges.
+                                    </p>
+                                </div>
+                                <div class="value-card">
+                                    <div class="value-icon">
+                                        <i data-lucide="users"></i>
+                                    </div>
+                                    <h3>Partnership</h3>
+                                    <p>We work alongside our clients as true partners, invested in their success.</p>
+                                </div>
+                                <div class="value-card">
+                                    <div class="value-icon">
+                                        <i data-lucide="shield"></i>
+                                    </div>
+                                    <h3>Integrity</h3>
+                                    <p>We operate with transparency, honesty, and accountability in all our dealings.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mission-section">
+                            <h2>Our Mission</h2>
+                            <div class="mission-box">
+                                <p>To empower businesses with high-performance digital systems engineered for growth,
+                                    scalability, and lasting impact. We combine technical excellence with strategic
+                                    insight to transform ideas into powerful digital products.</p>
+                            </div>
+                        </div>
+
+                        <div class="expertise-section">
+                            <h2>Technical Expertise</h2>
+                            <div class="tech-tags">
+                                <span class="tech-tag">Python</span>
+                                <span class="tech-tag">JavaScript</span>
+                                <span class="tech-tag">React</span>
+                                <span class="tech-tag">Node.js</span>
+                                <span class="tech-tag">Flask</span>
+                                <span class="tech-tag">Django</span>
+                                <span class="tech-tag">PostgreSQL</span>
+                                <span class="tech-tag">MongoDB</span>
+                                <span class="tech-tag">AWS</span>
+                                <span class="tech-tag">Docker</span>
+                                <span class="tech-tag">Linux</span>
+                                <span class="tech-tag">SEO</span>
+                                <span class="tech-tag">Analytics</span>
+                                <span class="tech-tag">UI/UX Design</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- End About Page -->
+
+        <!-- ==================== SERVICES PAGE (scrolls to home services) ==================== -->
+        <section class="page" id="page-services" data-page="services">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Our Services</h1>
+                    <p>Comprehensive Digital Solutions for Your Business</p>
+                </div>
+            </div>
+
+            <section class="section section-light">
+                <div class="container">
+                    <div class="services-detailed">
+                        <div class="service-detail">
+                            <div class="service-detail-icon">
+                                <i data-lucide="code-2"></i>
+                            </div>
+                            <div class="service-detail-content">
+                                <h3>Software Development</h3>
+                                <p>We build custom software solutions that solve real business problems. From desktop
+                                    applications to complex enterprise systems, our team delivers robust, maintainable
+                                    code that scales with your needs.</p>
+                                <ul>
+                                    <li>Custom application development</li>
+                                    <li>API design and integration</li>
+                                    <li>Database architecture</li>
+                                    <li>Legacy system modernization</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="service-detail">
+                            <div class="service-detail-icon">
+                                <i data-lucide="globe"></i>
+                            </div>
+                            <div class="service-detail-content">
+                                <h3>Web Development</h3>
+                                <p>Modern, responsive websites and web applications that look stunning and perform
+                                    flawlessly. We use the latest technologies to create fast, secure, and user-friendly
+                                    web experiences.</p>
+                                <ul>
+                                    <li>Responsive website design</li>
+                                    <li>Progressive web apps (PWA)</li>
+                                    <li>E-commerce solutions</li>
+                                    <li>Content management systems</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="service-detail">
+                            <div class="service-detail-icon">
+                                <i data-lucide="search"></i>
+                            </div>
+                            <div class="service-detail-content">
+                                <h3>SEO Management</h3>
+                                <p>Data-driven SEO strategies that improve your visibility and drive organic traffic. We
+                                    focus on sustainable, white-hat techniques that deliver long-term results.</p>
+                                <ul>
+                                    <li>Technical SEO audits</li>
+                                    <li>Keyword research & strategy</li>
+                                    <li>On-page optimization</li>
+                                    <li>Performance monitoring</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="service-detail">
+                            <div class="service-detail-icon">
+                                <i data-lucide="server"></i>
+                            </div>
+                            <div class="service-detail-content">
+                                <h3>Server Optimization</h3>
+                                <p>Maximize your infrastructure's potential with expert server configuration and
+                                    optimization. We ensure your systems run efficiently, securely, and reliably.</p>
+                                <ul>
+                                    <li>Performance tuning</li>
+                                    <li>Security hardening</li>
+                                    <li>Load balancing setup</li>
+                                    <li>Monitoring & alerting</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="service-detail">
+                            <div class="service-detail-icon">
+                                <i data-lucide="palette"></i>
+                            </div>
+                            <div class="service-detail-content">
+                                <h3>Graphic Design</h3>
+                                <p>Creative visual solutions that communicate your brand's message effectively. From
+                                    logos to complete brand identities, we create designs that resonate.</p>
+                                <ul>
+                                    <li>Brand identity design</li>
+                                    <li>UI/UX design</li>
+                                    <li>Marketing materials</li>
+                                    <li>Social media graphics</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="service-detail">
+                            <div class="service-detail-icon">
+                                <i data-lucide="message-circle"></i>
+                            </div>
+                            <div class="service-detail-content">
+                                <h3>Consultation</h3>
+                                <p>Strategic technical consulting to guide your digital transformation. We help you make
+                                    informed decisions about technology, architecture, and implementation.</p>
+                                <ul>
+                                    <li>Technology assessment</li>
+                                    <li>Architecture planning</li>
+                                    <li>Digital strategy</li>
+                                    <li>Team training</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <a href="#contact" class="btn btn-primary btn-lg">Start Your Project</a>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- End Services Page -->
+
+        <!-- ==================== PORTFOLIO PAGE ==================== -->
+        <section class="page" id="page-portfolio" data-page="portfolio">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Our Portfolio</h1>
+                    <p>Showcasing Our Best Work</p>
+                </div>
+            </div>
+
+            <section class="section section-light">
+                <div class="container">
+                    <div class="portfolio-grid" id="portfolio-grid">
+                        <!-- Portfolio items populated by JavaScript -->
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- End Portfolio Page -->
+
+        <!-- ==================== CONTACT PAGE ==================== -->
+        <section class="page" id="page-contact" data-page="contact">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Contact Us</h1>
+                    <p>Get a Quote or Send Us a Message</p>
+                </div>
+            </div>
+
+            <!-- Quote Calculator Section -->
+            <section class="section section-dark">
+                <div class="container">
+                    <h2 class="section-title">Get Your Project Quote</h2>
+                    <p class="section-subtitle">Use our calculator to estimate your project cost in Nigerian Naira (₦)
+                    </p>
+                    <div class="quote-calculator-wrapper quote-calculator-full">
+                        <form id="quote-calculator-contact" class="quote-calculator">
+                            <div class="quote-options">
+                                <div class="form-group">
+                                    <label for="siteTypeContact">Type of Website</label>
+                                    <select name="siteType" id="siteTypeContact">
+                                        <option value="landing">Landing Page - ₦150,000</option>
+                                        <option value="business" selected>Business Website - ₦300,000</option>
+                                        <option value="ecommerce">E-Commerce Store - ₦500,000</option>
+                                        <option value="webapp">Web Application - ₦800,000</option>
+                                        <option value="custom">Custom Solution - ₦1,000,000+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="numPagesContact">Number of Pages</label>
+                                    <input type="number" name="numPages" id="numPagesContact" value="5" min="1"
+                                        max="50">
+                                    <small>First 5 pages included. Additional pages: ₦15,000 each</small>
+                                </div>
+                                <div class="form-group features-group">
+                                    <label>Additional Features</label>
+                                    <div class="checkbox-grid">
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="adminDashboard">
+                                            <span>Admin Dashboard - ₦200,000</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="userDashboard">
+                                            <span>User Dashboard - ₦150,000</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="paymentGateway">
+                                            <span>Payment Integration - ₦100,000</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="seoOptimization">
+                                            <span>SEO Optimization - ₦75,000</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="analytics">
+                                            <span>Analytics Dashboard - ₦80,000</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="emailIntegration">
+                                            <span>Email Integration - ₦50,000</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="socialAuth">
+                                            <span>Social Login - ₦40,000</span>
+                                        </label>
+                                        <label class="checkbox-item">
+                                            <input type="checkbox" name="features" value="liveChat">
+                                            <span>Live Chat - ₦60,000</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quote-result" id="quote-result-contact">
+                                <!-- Quote result populated by JavaScript -->
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Form Section -->
+            <section class="section section-light">
+                <div class="container">
+                    <div class="contact-grid">
+                        <div class="contact-info">
+                            <h2>Get in Touch</h2>
+                            <p>Ready to start your project? Have questions about our services? We'd love to hear from
+                                you.</p>
+
+                            <div class="contact-details">
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i data-lucide="mail"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Email</h4>
+                                        <p>hello@vellon.com</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i data-lucide="clock"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Business Hours</h4>
+                                        <p>Monday - Friday: 9AM - 6PM</p>
+                                    </div>
+                                </div>
+                                <div class="contact-item">
+                                    <div class="contact-icon">
+                                        <i data-lucide="message-square"></i>
+                                    </div>
+                                    <div>
+                                        <h4>Response Time</h4>
+                                        <p>We typically respond within 24 hours</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="social-links">
+                                <h4>Follow Us</h4>
+                                <div class="social-icons">
+                                    <a href="#" class="social-icon" aria-label="Facebook"><i
+                                            data-lucide="facebook"></i></a>
+                                    <a href="#" class="social-icon" aria-label="Twitter"><i
+                                            data-lucide="twitter"></i></a>
+                                    <a href="#" class="social-icon" aria-label="Instagram"><i
+                                            data-lucide="instagram"></i></a>
+                                    <a href="#" class="social-icon" aria-label="LinkedIn"><i
+                                            data-lucide="linkedin"></i></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-form-container">
+                            <h3>Send Us a Message</h3>
+                            <form class="contact-form contact-form-full" id="contact-form-page">
+                                <div class="form-group">
+                                    <label for="contact-name">Name</label>
+                                    <input type="text" id="contact-name" name="name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email">Email</label>
+                                    <input type="email" id="contact-email" name="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-subject">Subject</label>
+                                    <input type="text" id="contact-subject" name="subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-message">Message</label>
+                                    <textarea id="contact-message" name="message" rows="6" required></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-block btn-lg">Send Message</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- End Contact Page -->
+
+        <!-- ==================== PRIVACY PAGE ==================== -->
+        <section class="page" id="page-privacy" data-page="privacy">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Privacy Policy</h1>
+                    <p>Your Privacy Matters to Us</p>
+                </div>
+            </div>
+
+            <section class="section section-light">
+                <div class="container">
+                    <div class="legal-content">
+                        <p class="last-updated">Last Updated: December 2024</p>
+
+                        <h2>1. Introduction</h2>
+                        <p>VELLON ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy
+                            explains how we collect, use, disclose, and safeguard your information when you visit our
+                            website or use our services.</p>
+
+                        <h2>2. Information We Collect</h2>
+                        <h3>Personal Information</h3>
+                        <p>We may collect personal information that you voluntarily provide to us when you:</p>
+                        <ul>
+                            <li>Fill out a contact form</li>
+                            <li>Subscribe to our newsletter</li>
+                            <li>Request a quote or consultation</li>
+                            <li>Communicate with us via email</li>
+                        </ul>
+                        <p>This information may include your name, email address, phone number, company name, and any
+                            other information you choose to provide.</p>
+
+                        <h3>Automatically Collected Information</h3>
+                        <p>When you access our website, we may automatically collect certain information, including:</p>
+                        <ul>
+                            <li>IP address and browser type</li>
+                            <li>Device information</li>
+                            <li>Pages visited and time spent</li>
+                            <li>Referring website addresses</li>
+                        </ul>
+
+                        <h2>3. How We Use Your Information</h2>
+                        <p>We use the information we collect to:</p>
+                        <ul>
+                            <li>Respond to your inquiries and requests</li>
+                            <li>Provide and improve our services</li>
+                            <li>Send you relevant communications</li>
+                            <li>Analyze website usage and performance</li>
+                            <li>Protect against fraudulent or unauthorized activity</li>
+                        </ul>
+
+                        <h2>4. Information Sharing</h2>
+                        <p>We do not sell, trade, or rent your personal information to third parties. We may share your
+                            information only in the following circumstances:</p>
+                        <ul>
+                            <li>With your consent</li>
+                            <li>To comply with legal obligations</li>
+                            <li>To protect our rights and safety</li>
+                            <li>With service providers who assist our operations</li>
+                        </ul>
+
+                        <h2>5. Data Security</h2>
+                        <p>We implement appropriate technical and organizational measures to protect your personal
+                            information against unauthorized access, alteration, disclosure, or destruction.</p>
+
+                        <h2>6. Your Rights</h2>
+                        <p>Depending on your location, you may have the right to:</p>
+                        <ul>
+                            <li>Access your personal information</li>
+                            <li>Correct inaccurate information</li>
+                            <li>Request deletion of your information</li>
+                            <li>Object to processing of your information</li>
+                            <li>Withdraw consent</li>
+                        </ul>
+
+                        <h2>7. Cookies</h2>
+                        <p>We may use cookies and similar tracking technologies to enhance your experience on our
+                            website. You can control cookie settings through your browser preferences.</p>
+
+                        <h2>8. Contact Us</h2>
+                        <p>If you have questions about this Privacy Policy or our privacy practices, please contact us
+                            at:</p>
+                        <p><strong>Email:</strong> privacy@vellon.com</p>
+
+                        <h2>9. Changes to This Policy</h2>
+                        <p>We may update this Privacy Policy from time to time. We will notify you of any changes by
+                            posting the new Privacy Policy on this page and updating the "Last Updated" date.</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- End Privacy Page -->
+
+        <!-- ==================== TERMS PAGE ==================== -->
+        <section class="page" id="page-terms" data-page="terms">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Terms of Service</h1>
+                    <p>Please Read These Terms Carefully</p>
+                </div>
+            </div>
+
+            <section class="section section-light">
+                <div class="container">
+                    <div class="legal-content">
+                        <p class="last-updated">Last Updated: December 2024</p>
+
+                        <h2>1. Agreement to Terms</h2>
+                        <p>By accessing or using VELLON's website and services, you agree to be bound by these Terms of
+                            Service. If you disagree with any part of these terms, you may not access our website or use
+                            our services.</p>
+
+                        <h2>2. Services</h2>
+                        <p>VELLON provides software development, web development, SEO management, server optimization,
+                            graphic design, and consultation services. The specific terms of each engagement will be
+                            outlined in a separate agreement or proposal.</p>
+
+                        <h2>3. Intellectual Property</h2>
+                        <h3>Our Content</h3>
+                        <p>The content on our website, including text, graphics, logos, and software, is the property of
+                            VELLON and is protected by intellectual property laws. You may not reproduce, distribute, or
+                            create derivative works without our written permission.</p>
+
+                        <h3>Client Projects</h3>
+                        <p>Unless otherwise specified in a project agreement, upon full payment, clients receive
+                            ownership of the custom work created specifically for them. VELLON retains the right to use
+                            non-confidential aspects of the work in our portfolio.</p>
+
+                        <h2>4. User Responsibilities</h2>
+                        <p>When using our website or services, you agree to:</p>
+                        <ul>
+                            <li>Provide accurate and complete information</li>
+                            <li>Maintain the confidentiality of any account credentials</li>
+                            <li>Not use our services for any unlawful purpose</li>
+                            <li>Not interfere with the proper functioning of our website</li>
+                            <li>Not attempt to gain unauthorized access to our systems</li>
+                        </ul>
+
+                        <h2>5. Payments and Billing</h2>
+                        <p>Payment terms for our services will be specified in individual project agreements. Unless
+                            otherwise stated:</p>
+                        <ul>
+                            <li>A deposit may be required before work begins</li>
+                            <li>Invoices are due within 30 days of issuance</li>
+                            <li>Late payments may incur additional fees</li>
+                            <li>We reserve the right to suspend work for overdue accounts</li>
+                        </ul>
+
+                        <h2>6. Limitation of Liability</h2>
+                        <p>VELLON shall not be liable for any indirect, incidental, special, consequential, or punitive
+                            damages arising from your use of our website or services. Our total liability is limited to
+                            the amount paid for the specific service in question.</p>
+
+                        <h2>7. Warranties</h2>
+                        <p>Our website and services are provided "as is" without warranties of any kind, either express
+                            or implied. We do not guarantee that our website will be uninterrupted, secure, or
+                            error-free.</p>
+
+                        <h2>8. Termination</h2>
+                        <p>We may terminate or suspend your access to our website or services at any time, without
+                            notice, for conduct that we believe violates these Terms of Service or is harmful to other
+                            users, us, or third parties.</p>
+
+                        <h2>9. Governing Law</h2>
+                        <p>These Terms of Service shall be governed by and construed in accordance with applicable laws,
+                            without regard to conflict of law principles.</p>
+
+                        <h2>10. Changes to Terms</h2>
+                        <p>We reserve the right to modify these Terms of Service at any time. Changes will be effective
+                            immediately upon posting. Your continued use of our website or services constitutes
+                            acceptance of the updated terms.</p>
+
+                        <h2>11. Contact Us</h2>
+                        <p>If you have questions about these Terms of Service, please contact us at:</p>
+                        <p><strong>Email:</strong> legal@vellon.com</p>
+                    </div>
+                </div>
+            </section>
+        </section>
+        <!-- End Terms Page -->
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="#home" class="footer-logo">
+                        <div class="logo-icon"></div>
+                        <span>VELLON</span>
+                    </a>
+                </div>
+                <div class="footer-links">
+                    <a href="#privacy">Privacy Policy</a>
+                    <a href="#terms">Terms of Service</a>
+                </div>
+                <div class="footer-social">
+                    <a href="#" class="social-icon" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="social-icon" aria-label="Twitter"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="social-icon" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="social-icon" aria-label="LinkedIn"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 VELLON. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Page Transition Overlay -->
+    <div class="page-transition" id="page-transition"></div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>
