@@ -140,51 +140,51 @@ function initNavigation() {
 const portfolioProjects = [
     {
         id: 1,
-        name: "E-Commerce Platform",
-        description: "A full-featured e-commerce solution with real-time inventory management, payment processing, and analytics dashboard.",
-        image: "assets/images/portfolio/project-1.jpg",
-        link: "#",
-        tags: ["React", "Node.js", "PostgreSQL"]
+        name: "Doncent Electronics",
+        description: "Doncent Electronics is a leading provider of electronic components and solutions in Nigeria.",
+        image: "assets/images/portfolio/project-1.png",
+        link: "https://doncent.com.ng/",
+        tags: ["Wordpress", "Mysql"]
     },
     {
         id: 2,
-        name: "Healthcare Dashboard",
-        description: "Comprehensive healthcare management system with patient tracking, appointment scheduling, and reporting.",
-        image: "assets/images/portfolio/project-2.jpg",
+        name: "LearnZone",
+        description: "A comprehensive educational platform for JAMB preparation, scholarships, university admissions, and academic success.",
+        image: "assets/images/portfolio/project-2.png",
         link: "#",
-        tags: ["Python", "Flask", "MongoDB"]
+        tags: ["Php", "Laravel", "Mysql"]
     },
     {
         id: 3,
-        name: "Financial Analytics App",
-        description: "Real-time financial data visualization and analytics platform for investment professionals.",
-        image: "assets/images/portfolio/project-3.jpg",
-        link: "#",
-        tags: ["Vue.js", "D3.js", "AWS"]
+        name: "LienHms",
+        description: "A fully functional Hospital Management System, for Keeping records on patients records, hospital inventory and management of hospital staffs of hospital.",
+        image: "assets/images/portfolio/project-3.png",
+        link: "https://lienhms.com/",
+        tags: ["Flutter", "Dart", "Firebase"]
     },
     {
         id: 4,
-        name: "Learning Management System",
-        description: "Modern LMS with interactive courses, progress tracking, and certification management.",
-        image: "assets/images/portfolio/project-4.jpg",
-        link: "#",
-        tags: ["Next.js", "GraphQL", "PostgreSQL"]
+        name: "Moonshine Residence",
+        description: "A fully functional Residential Estate Management System, for Keeping records on residents records, estate inventory and management of estate staffs of estate.",
+        image: "assets/images/portfolio/project-4.png",
+        link: "https://themoonshineresidence.com/",
+        tags: ["Laravel", "MySql"]
     },
     {
         id: 5,
-        name: "Restaurant Booking App",
-        description: "Elegant restaurant reservation system with table management and customer engagement tools.",
-        image: "assets/images/portfolio/project-5.jpg",
-        link: "#",
-        tags: ["React Native", "Firebase"]
+        name: "Transformers International",
+        description: "A fully functional Church Platform, for Keeping records on church members records, church inventory and management of church staffs of church, prayer requests and more.",
+        image: "assets/images/portfolio/project-5.png",
+        link: "https://wethetransformers.org/home",
+        tags: ["Laravel", "MySql","php"]
     },
     {
         id: 6,
-        name: "Real Estate Platform",
-        description: "Property listing and management platform with virtual tours and advanced search filters.",
-        image: "assets/images/portfolio/project-6.jpg",
-        link: "#",
-        tags: ["Angular", "Node.js", "MongoDB"]
+        name: "Heart Afrika",
+        description: "A Cardio Risk assessment webapp using machine learning and artificial intelligence",
+        image: "assets/images/portfolio/project-6.png",
+        link: "https://heartafrika.xyz/",
+        tags: ["Python", "Flask", "MySql"]
     }
 ];
 
@@ -196,21 +196,21 @@ const FALLBACK_IMAGE = "https://via.placeholder.com/800x500/0B1C2D/1F8FFF?text=P
 const PRICING = {
     siteTypes: {
         'landing': { name: 'Landing Page', basePrice: 150000 },
-        'business': { name: 'Business Website', basePrice: 300000 },
+        'business': { name: 'Business Website', basePrice: 250000 },
         'ecommerce': { name: 'E-Commerce Store', basePrice: 500000 },
         'webapp': { name: 'Web Application', basePrice: 800000 },
         'custom': { name: 'Custom Solution', basePrice: 1000000 }
     },
     perPage: 15000,  // Price per additional page
     features: {
-        'adminDashboard': { name: 'Admin Dashboard', price: 200000 },
-        'userDashboard': { name: 'User Dashboard', price: 150000 },
-        'paymentGateway': { name: 'Payment Integration', price: 100000 },
-        'seoOptimization': { name: 'SEO Optimization', price: 75000 },
+        'adminDashboard': { name: 'Admin Dashboard', price:70000 },
+        'userDashboard': { name: 'User Dashboard', price: 50000 },
+        'paymentGateway': { name: 'Payment Integration', price: 50000 },
+        'seoOptimization': { name: 'SEO Optimization', price: 60000 },
         'analytics': { name: 'Analytics Dashboard', price: 80000 },
-        'emailIntegration': { name: 'Email Integration', price: 50000 },
-        'socialAuth': { name: 'Social Login', price: 40000 },
-        'liveChat': { name: 'Live Chat Integration', price: 60000 }
+        'emailIntegration': { name: 'Email Integration', price: 30000 },
+        'socialAuth': { name: 'Social Login', price: 20000 },
+        'liveChat': { name: 'Live Chat Integration', price: 30000 }
     }
 };
 
