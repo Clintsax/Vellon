@@ -75,7 +75,11 @@ Message:
 **Template 2: Quote to Client**
 1. Create another template
 2. Template Name: `quote_email`
-3. Template Content:
+3. **CRITICAL: Set "To Email" field to:** `{{to_email}}` or `{{user_email}}` or `{{client_email}}`
+   - This is the MOST IMPORTANT step - without this, emails won't go to users!
+   - In the template editor, find the "To Email" field (usually at the top)
+   - Replace any static email with: `{{to_email}}`
+4. Template Content:
 ```
 Subject: Your VELLON Project Quote
 
@@ -108,7 +112,17 @@ To proceed, reply to this email or contact us at:
 Best regards,
 VELLON Team
 ```
-4. Note the **Template ID** (e.g., `template_quote`)
+5. Note the **Template ID** (e.g., `template_quote`)
+
+**⚠️ IMPORTANT: Template Configuration**
+- **To Email:** Must be set to `{{to_email}}` (not your admin email!)
+- **From Name:** Set to `{{from_name}}` or use static value `VellonGroup`
+- **From Email:** Your admin email (this is where it sends FROM)
+- **Reply To:** Can be set to `{{reply_to}}` if you want replies to go to user
+
+**Note:** The code sends `from_name: 'VellonGroup'` for quote emails, so you can either:
+- Use `{{from_name}}` in the template's "From Name" field (recommended)
+- Or set it to static value `VellonGroup` in the template
 
 ### Step 4: Get Your Public Key
 1. Go to **Account** → **General**

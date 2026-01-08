@@ -282,6 +282,9 @@ function updateQuoteDisplay(total, siteType, numPages, features, resultId = 'quo
         }
     });
 
+    // Determine form ID based on result ID
+    const formId = resultId === 'quote-result-contact' ? 'quote-calculator-contact' : 'quote-calculator';
+    
     resultContainer.innerHTML = `
         <div class="quote-breakdown">
             <h4>Quote Breakdown</h4>
@@ -301,45 +304,244 @@ function updateQuoteDisplay(total, siteType, numPages, features, resultId = 'quo
             </div>
         </div>
         <p class="quote-note">* This is an estimate. Final pricing may vary based on specific requirements.</p>
-        <button type="button" class="btn btn-primary btn-block" onclick="requestQuote()">
+        <button type="button" class="btn btn-primary btn-block" onclick="requestQuote('${formId}')">
             Request Detailed Quote
         </button>
     `;
 }
 
-function requestQuote() {
-    const form = document.getElementById('quote-calculator');
-    if (!form) return;
+function requestQuote(formId = null) {
+    // Try to find the form - check contact page form first, then main form
+    let form = null;
+    if (formId) {
+        form = document.getElementById(formId);
+    } else {
+        form = document.getElementById('quote-calculator-contact') || document.getElementById('quote-calculator');
+    }
+    
+    if (!form) {
+        showToast('Quote form not found. Please refresh the page.', 'error');
+        return;
+    }
 
     const siteType = form.querySelector('[name="siteType"]')?.value || 'landing';
-    const numPages = form.querySelector('[name="numPages"]')?.value || 1;
-    const features = Array.from(form.querySelectorAll('[name="features"]:checked')).map(cb => {
-        return PRICING.features[cb.value]?.name || cb.value;
-    });
+    const numPages = parseInt(form.querySelector('[name="numPages"]')?.value) || 1;
+    const featureKeys = Array.from(form.querySelectorAll('[name="features"]:checked')).map(cb => cb.value);
+    const features = featureKeys.map(key => PRICING.features[key]?.name || key);
+    const projectDescription = form.querySelector('[name="projectDescription"]')?.value || '';
+    const email = form.querySelector('[name="quoteEmail"]')?.value || '';
 
     const siteTypeName = PRICING.siteTypes[siteType]?.name || 'Website';
-
-    // Pre-fill the contact form message
-    const contactMessage = document.getElementById('contact-message');
-    if (contactMessage) {
-        contactMessage.value = `Hi, I'm interested in getting a quote for:\n\nProject Type: ${siteTypeName}\nNumber of Pages: ${numPages}\nFeatures: ${features.length > 0 ? features.join(', ') : 'None selected'}\n\nPlease provide a detailed quote.`;
+    const basePrice = PRICING.siteTypes[siteType]?.basePrice || 0;
+    const extraPages = numPages > 5 ? numPages - 5 : 0;
+    const pagesCost = extraPages * PRICING.perPage;
+    
+    // Calculate total
+    let total = basePrice;
+    if (extraPages > 0) {
+        total += pagesCost;
     }
-
-    // Navigate to contact section or page
-    const isOnContactPage = window.location.hash === '#contact';
-    if (!isOnContactPage) {
-        window.location.hash = '#contact';
-    }
-
-    // Scroll to contact form
-    setTimeout(() => {
-        const contactFormContainer = document.querySelector('.contact-form-container');
-        if (contactFormContainer) {
-            contactFormContainer.scrollIntoView({ behavior: 'smooth' });
+    featureKeys.forEach(featureKey => {
+        if (PRICING.features[featureKey]) {
+            total += PRICING.features[featureKey].price;
         }
-    }, 400);
+    });
 
-    showToast('Quote details added to contact form!', 'success');
+    // Check if we're on the contact page
+    const isOnContactPage = window.location.hash === '#contact' || formId === 'quote-calculator-contact';
+
+    // If on contact page and email is provided, send quote via email
+    if (isOnContactPage && email) {
+        // Validate email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showToast('Please enter a valid email address.', 'error');
+            return;
+        }
+
+        // Send quote via email
+        sendQuoteEmail({
+            email: email,
+            siteType: siteTypeName,
+            numPages: numPages,
+            features: features,
+            projectDescription: projectDescription,
+            total: total
+        });
+    } else if (isOnContactPage && !email) {
+        // If on contact page but no email, show error
+        showToast('Please enter your email address to receive the quote.', 'error');
+        const emailInput = form.querySelector('[name="quoteEmail"]');
+        if (emailInput) {
+            emailInput.focus();
+        }
+    } else {
+        // If not on contact page, navigate to contact page and pre-fill
+        const contactMessage = document.getElementById('contact-message');
+        if (contactMessage) {
+            contactMessage.value = `Hi, I'm interested in getting a quote for:\n\nProject Type: ${siteTypeName}\nNumber of Pages: ${numPages}\nFeatures: ${features.length > 0 ? features.join(', ') : 'None selected'}\n\nPlease provide a detailed quote.`;
+        }
+
+        window.location.hash = '#contact';
+
+        setTimeout(() => {
+            const contactFormContainer = document.querySelector('.contact-form-container');
+            if (contactFormContainer) {
+                contactFormContainer.scrollIntoView({ behavior: 'smooth' });
+            }
+        }, 400);
+
+        showToast('Quote details added to contact form!', 'success');
+    }
+}
+
+// Function to send quote email
+function sendQuoteEmail(quoteData) {
+    // Check if EmailJS is available
+    if (typeof emailjs === 'undefined') {
+        console.error('EmailJS is not loaded. Check if the script is included in index.html');
+        sendQuoteViaMailto(quoteData);
+        return;
+    }
+
+    if (!window.EMAILJS_CONFIG) {
+        console.error('EMAILJS_CONFIG is not defined. Check app.js configuration.');
+        sendQuoteViaMailto(quoteData);
+        return;
+    }
+
+    // Use EmailJS to send the quote
+    const submitBtn = document.querySelector('button[onclick*="requestQuote"]');
+    const originalText = submitBtn ? submitBtn.textContent : 'Request Detailed Quote';
+    
+    if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending Quote...';
+    }
+
+    // Build features list
+    const featuresList = quoteData.features.length > 0 
+        ? quoteData.features.map(f => `• ${f}`).join('\n')
+        : 'None selected';
+
+    const templateParams = {
+        to_email: quoteData.email,      // Recipient email - use {{to_email}} in template
+        user_email: quoteData.email,    // Alternative parameter name
+        client_email: quoteData.email,  // Alternative parameter name
+        reply_to: quoteData.email,     // Reply-to address
+        from_name: 'VellonGroup',       // Sender name - use {{from_name}} in template
+        client_name: quoteData.email.split('@')[0], // Use email prefix as name
+        site_type: quoteData.siteType,
+        num_pages: quoteData.numPages,
+        features: featuresList,
+        project_description: quoteData.projectDescription || 'Not provided',
+        total: '₦' + quoteData.total.toLocaleString()
+    };
+
+    console.log('=== Sending Quote Email ===');
+    console.log('Recipient Email:', quoteData.email);
+    console.log('All params:', templateParams);
+    console.log('Service ID:', window.EMAILJS_CONFIG.serviceId);
+    console.log('Template ID:', window.EMAILJS_CONFIG.quoteTemplateId);
+    console.log('EmailJS loaded:', typeof emailjs !== 'undefined');
+    console.log('');
+    console.log('⚠️ IMPORTANT: Make sure your EmailJS template has "To Email" field set to: {{to_email}} or {{user_email}} or {{client_email}}');
+
+    emailjs.send(
+        window.EMAILJS_CONFIG.serviceId,
+        window.EMAILJS_CONFIG.quoteTemplateId,
+        templateParams
+    ).then((response) => {
+        console.log('EmailJS success:', response.status, response.text);
+        showToast('Quote sent successfully to your email!', 'success');
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+    }).catch((error) => {
+        // Log detailed error information
+        console.error('=== EmailJS Error Details ===');
+        console.error('Status Code:', error.status);
+        console.error('Error Text:', error.text);
+        console.error('Full Error:', error);
+        
+        // Try to extract more details
+        if (error.text) {
+            console.error('Error Message:', error.text);
+        }
+        if (error.response) {
+            console.error('Response:', error.response);
+        }
+        
+        // Show more specific error message
+        let errorMessage = 'Failed to send email. ';
+        if (error.status) {
+            errorMessage += `Status: ${error.status}. `;
+        }
+        if (error.text) {
+            errorMessage += error.text;
+        } else if (error.message) {
+            errorMessage += error.message;
+        } else {
+            errorMessage += 'Please check console for details.';
+        }
+        
+        // Common error messages
+        if (error.text && error.text.includes('Template')) {
+            errorMessage += '\n\n⚠️ Check: Template ID might be incorrect. Use the actual Template ID from EmailJS dashboard (format: template_xxxxxxx)';
+        }
+        if (error.text && error.text.includes('Service')) {
+            errorMessage += '\n\n⚠️ Check: Service ID might be incorrect.';
+        }
+        
+        showToast(errorMessage, 'error');
+        
+        // Fallback to mailto link
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = originalText;
+        }
+        sendQuoteViaMailto(quoteData);
+    });
+}
+
+// Fallback function to display quote details (when EmailJS is not configured)
+function sendQuoteViaMailto(quoteData) {
+    const featuresList = quoteData.features.length > 0 
+        ? quoteData.features.map(f => `• ${f}`).join('\n')
+        : 'None selected';
+
+    // Create a formatted quote text
+    const quoteText = `VELLON PROJECT QUOTE\n\n` +
+        `Project Type: ${quoteData.siteType}\n` +
+        `Number of Pages: ${quoteData.numPages}\n\n` +
+        `Selected Features:\n${featuresList}\n\n` +
+        `Project Description:\n${quoteData.projectDescription || 'Not provided'}\n\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n` +
+        `ESTIMATED TOTAL: ₦${quoteData.total.toLocaleString()}\n` +
+        `━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n` +
+        `This quote is valid for 30 days.\n\n` +
+        `To proceed, please contact us at:\n` +
+        `Email: hello@vellon.com\n` +
+        `We'll send a detailed quote to: ${quoteData.email}`;
+
+    // Copy to clipboard
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(quoteText).then(() => {
+            showToast('Quote details copied to clipboard! We\'ll contact you at ' + quoteData.email, 'success');
+        }).catch(() => {
+            // If clipboard fails, show in alert
+            alert('QUOTE DETAILS:\n\n' + quoteText + '\n\n(Please copy this information)\n\nWe\'ll contact you at: ' + quoteData.email);
+            showToast('Quote details displayed. We\'ll contact you at ' + quoteData.email, 'info');
+        });
+    } else {
+        // Fallback to alert if clipboard API not available
+        alert('QUOTE DETAILS:\n\n' + quoteText + '\n\n(Please copy this information)\n\nWe\'ll contact you at: ' + quoteData.email);
+        showToast('Quote details displayed. We\'ll contact you at ' + quoteData.email, 'info');
+    }
+
+    // Note: To enable automatic email sending, configure EmailJS
+    // See DEPLOYMENT_GUIDE.md for EmailJS setup instructions
 }
 
 function formatNaira(amount) {
@@ -674,3 +876,111 @@ window.VellonApp = {
     requestQuote,
     PRICING
 };
+
+// ==================== EMAIL FUNCTIONS ====================
+
+// EmailJS Configuration
+// IMPORTANT: Template IDs must be the ACTUAL IDs from your EmailJS dashboard
+// They look like: template_abc123xyz (not just 'template_quote')
+// To find them: EmailJS Dashboard → Email Templates → Click on template → Copy the Template ID
+const EMAILJS_CONFIG = {
+    serviceId: 'service_jb3nr8r',      // ✅ This looks correct (format: service_xxxxx)
+    contactTemplateId: 'template_sa4dmgt',  // ⚠️ Replace with actual ID from dashboard
+    quoteTemplateId: 'template_kda4xw1'       // ⚠️ Replace with actual ID from dashboard
+};
+
+// Expose to window for use in other functions
+window.EMAILJS_CONFIG = EMAILJS_CONFIG;
+
+// Diagnostic function to test EmailJS setup
+window.testEmailJSSetup = function() {
+    console.log('=== EmailJS Setup Diagnostic ===');
+    console.log('1. EmailJS loaded:', typeof emailjs !== 'undefined');
+    console.log('2. EMAILJS_CONFIG:', window.EMAILJS_CONFIG);
+    console.log('3. Service ID:', window.EMAILJS_CONFIG?.serviceId);
+    console.log('4. Quote Template ID:', window.EMAILJS_CONFIG?.quoteTemplateId);
+    console.log('5. Contact Template ID:', window.EMAILJS_CONFIG?.contactTemplateId);
+    
+    if (typeof emailjs === 'undefined') {
+        console.error('❌ EmailJS is NOT loaded. Check if script is included in index.html');
+        return false;
+    }
+    
+    if (!window.EMAILJS_CONFIG) {
+        console.error('❌ EMAILJS_CONFIG is NOT defined');
+        return false;
+    }
+    
+    // Check if template IDs look like placeholders
+    if (window.EMAILJS_CONFIG.quoteTemplateId === 'template_quote' || 
+        window.EMAILJS_CONFIG.contactTemplateId === 'template_contact') {
+        console.warn('⚠️ WARNING: Template IDs look like placeholders!');
+        console.warn('EmailJS template IDs should be unique strings like: template_abc123xyz');
+        console.warn('Please update them with actual IDs from your EmailJS dashboard');
+        return false;
+    }
+    
+    console.log('✅ Basic setup looks correct');
+    return true;
+};
+
+// Send Contact Form
+function sendContactForm(formData) {
+    return emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.contactTemplateId, {
+        from_name: formData.name,  // User's name
+        sender_name: 'VellonGroup', // Company name
+        from_email: formData.email,
+        phone: formData.phone || 'Not provided',
+        message: formData.message
+    });
+}
+
+// Send Quote to Client
+function sendQuoteToClient(quoteData) {
+    return emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.quoteTemplateId, {
+        client_name: quoteData.name,
+        client_email: quoteData.email,
+        site_type: quoteData.siteType,
+        num_pages: quoteData.numPages,
+        features: quoteData.features.join('\n• '),
+        project_description: quoteData.projectDescription || 'Not provided',
+        total: '₦' + quoteData.total.toLocaleString()
+    });
+}
+
+// Initialize Contact Form Handler
+function initContactForm() {
+    const contactForm = document.getElementById('contact-form');
+    if (!contactForm) return;
+
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        const submitBtn = contactForm.querySelector('button[type="submit"]');
+        const originalText = submitBtn.innerHTML;
+        submitBtn.innerHTML = '<i data-lucide="loader-2" class="spin"></i> Sending...';
+        submitBtn.disabled = true;
+
+        try {
+            await sendContactForm({
+                name: contactForm.querySelector('[name="name"]').value,
+                email: contactForm.querySelector('[name="email"]').value,
+                phone: contactForm.querySelector('[name="phone"]')?.value,
+                message: contactForm.querySelector('[name="message"]').value
+            });
+            
+            showToast('Message sent successfully!', 'success');
+            contactForm.reset();
+        } catch (error) {
+            console.error('Email error:', error);
+            showToast('Failed to send message. Please try again.', 'error');
+        } finally {
+            submitBtn.innerHTML = originalText;
+            submitBtn.disabled = false;
+            lucide.createIcons();
+        }
+    });
+}
+
+// Add to your DOMContentLoaded event:
+// initContactForm();
