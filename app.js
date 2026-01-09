@@ -557,7 +557,7 @@ function initPortfolio() {
     portfolioGrid.innerHTML = portfolioProjects.map(project => `
         <article class="portfolio-item reveal">
             <div class="portfolio-image">
-                <img src="${project.image}" alt="${project.name}" loading="lazy" onerror="this.src='${FALLBACK_IMAGE}'">
+                <img src="${project.image}" alt="${project.name} - ${project.description} | VELLON Portfolio Project" loading="lazy" width="800" height="500" onerror="this.src='${FALLBACK_IMAGE}'">
                 <div class="portfolio-overlay">
                     <a href="${project.link}" target="_blank" rel="noopener noreferrer">
                         <i data-lucide="external-link"></i>
