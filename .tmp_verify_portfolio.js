@@ -45,9 +45,11 @@ async function target() {
   await send('Emulation.setDeviceMetricsOverride', { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   await send('Page.navigate', { url: 'http://127.0.0.1:4173/' });
   await wait(3600);
-  await evaluate(`(()=>{const el=document.getElementById('portfolio-slider-section'); window.scrollTo(0,el.getBoundingClientRect().top+window.scrollY-90);})(); true`);
+  await evaluate(`document.querySelector('.portfolio-slider')?.classList.add('visible'); document.querySelectorAll('.slide-image').forEach(img => { img.loading = 'eager'; if (!img.src.includes('forceload=')) img.src += (img.src.includes('?') ? '&' : '?') + 'forceload=1'; }); true`);
   await wait(1800);
-  await screenshot('verify-home-slider.png');
+  const sliderClip = await evaluate(`(()=>{const el=document.querySelector('.portfolio-slider'); const r=el.getBoundingClientRect(); return {x:0,y:Math.max(0,r.top+window.scrollY-110),width:1440,height:900,scale:1};})()`);
+  const sliderShot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: true, clip: sliderClip });
+  fs.writeFileSync('verify-home-slider.png', Buffer.from(sliderShot.result.data, 'base64'));
   const home = await evaluate(`(()=>{
     document.querySelector('.slider-next').click();
     return {
@@ -56,7 +58,12 @@ async function target() {
       firstImageLoaded: document.querySelector('.slide-image')?.naturalWidth > 0,
       transformAfterNext: document.getElementById('slider-track').style.transform,
       width: document.documentElement.scrollWidth,
-      active: document.querySelector('.page-active')?.id
+      active: document.querySelector('.page-active')?.id,
+      scrollY: window.scrollY,
+      sliderRect: document.querySelector('.portfolio-slider').getBoundingClientRect().toJSON(),
+      sliderClasses: document.querySelector('.portfolio-slider').className,
+      sliderOpacity: getComputedStyle(document.querySelector('.portfolio-slider')).opacity,
+      firstImgState: (img=>({complete:img?.complete,naturalWidth:img?.naturalWidth,src:img?.currentSrc||img?.src,rect:img?.getBoundingClientRect().toJSON()}))(document.querySelector('.slide-image'))
     };
   })()`);
   await evaluate(`location.hash='#portfolio'; true`);

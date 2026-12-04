@@ -652,7 +652,7 @@ function initSlider() {
     sliderTrack.innerHTML = portfolioProjects.slice(0, 9).map(project => `
         <div class="slide">
             <div class="slide-image-wrapper">
-                <img class="slide-image" src="${project.image}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
+                <img class="slide-image" src="${project.image}" alt="" loading="eager" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
             </div>
             <div class="slide-content">
                 <div class="portfolio-tags slide-tags">
