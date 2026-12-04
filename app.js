@@ -167,50 +167,74 @@ const portfolioProjects = [
     {
         id: 1,
         name: "Doncent Electronics",
-        description: "E-commerce presence for a Nigerian electronics supplier, built to showcase products and simplify customer inquiries.",
-        image: "assets/images/portfolio/project-1.png",
+        description: "E-commerce platform for electronics, appliances, power systems, and accessories with product search, promotions, and nationwide customer support.",
+        image: "assets/images/portfolio/project-1.webp",
         link: "https://doncent.com.ng/",
-        tags: ["WordPress", "MySQL"]
+        tags: ["E-commerce", "Electronics", "Retail"]
     },
     {
         id: 2,
-        name: "LearnZone",
-        description: "Education platform for JAMB preparation, scholarships, admissions guidance, and academic success resources.",
-        image: "assets/images/portfolio/project-2.png",
-        link: "",
-        tags: ["PHP", "Laravel", "MySQL"]
+        name: "CareerNation",
+        description: "Recruitment and HR consulting platform connecting employers with specialized staffing, executive search, training, and career opportunities.",
+        image: "assets/images/portfolio/project-2.webp",
+        link: "https://careernation.com/",
+        tags: ["Staffing", "HR Consulting", "Recruitment"]
     },
     {
         id: 3,
-        name: "LienHms",
-        description: "Hospital management platform for patient records, inventory, staff coordination, and operational visibility.",
-        image: "assets/images/portfolio/project-3.png",
-        link: "https://lienhms.com/",
-        tags: ["Flutter", "Dart", "Firebase"]
+        name: "XIOMIN",
+        description: "Vehicle investment platform presenting verified vehicle opportunities, operational transparency, and structured investor payout workflows.",
+        image: "assets/images/portfolio/project-3.webp",
+        link: "https://xiomin.autos/",
+        tags: ["Fintech", "Vehicle Investment", "Mobility"]
     },
     {
         id: 4,
-        name: "Moonshine Residence",
-        description: "Residential estate management system for resident records, facility operations, and staff coordination.",
-        image: "assets/images/portfolio/project-4.png",
-        link: "https://themoonshineresidence.com/",
-        tags: ["Laravel", "MySQL"]
+        name: "Glazhouse",
+        description: "Asset and real-estate management platform showcasing property, healthcare, construction, and investment services with an investor portal.",
+        image: "assets/images/portfolio/project-4.webp",
+        link: "https://glazhousecorp.com/home",
+        tags: ["Asset Management", "Real Estate", "Investor Portal"]
     },
     {
         id: 5,
-        name: "Transformers International",
-        description: "Church management platform for member records, inventory, staff coordination, prayer requests, and community operations.",
-        image: "assets/images/portfolio/project-5.png",
-        link: "https://wethetransformers.org/home",
-        tags: ["Laravel", "MySQL", "PHP"]
+        name: "Winners Medicare",
+        description: "Medical equipment and laboratory solutions commerce platform for healthcare products, consumables, professional services, and procurement support.",
+        image: "assets/images/portfolio/project-5.webp",
+        link: "https://winnersmedicare.com/",
+        tags: ["Healthcare", "Medical Equipment", "E-commerce"]
     },
     {
         id: 6,
-        name: "Heart Afrika",
-        description: "AI-assisted cardiovascular risk assessment web application built with machine learning.",
-        image: "assets/images/portfolio/project-6.png",
+        name: "HeartAfrika",
+        description: "AI-powered cardiac risk assessment platform designed for preventive heart care, patient education, and clinical decision support across Africa.",
+        image: "assets/images/portfolio/project-6.webp",
         link: "https://heartafrika.xyz/",
-        tags: ["Python", "Flask", "MySQL"]
+        tags: ["AI/ML", "Preventive Care", "HealthTech"]
+    },
+    {
+        id: 7,
+        name: "FarmPal",
+        description: "Farm records and financial intelligence platform for crop budgets, inventory, market prices, and day-to-day farm decision-making.",
+        image: "assets/images/portfolio/project-7.webp",
+        link: "https://farmpalapp.com/",
+        tags: ["AgriTech", "Financial Intelligence", "Farm Records"]
+    },
+    {
+        id: 8,
+        name: "Soul and Scripts",
+        description: "Literary magazine and creative-services platform for publishing articles, poetry, storytelling, interviews, and personal brand content.",
+        image: "assets/images/portfolio/project-8.webp",
+        link: "https://soulandscripts.com/",
+        tags: ["Publishing", "Creative Services", "Editorial"]
+    },
+    {
+        id: 9,
+        name: "Martins Damien Talent Management",
+        description: "Football talent-management platform for player representation, scouting, career development, and global club opportunities.",
+        image: "assets/images/portfolio/project-9.webp",
+        link: "https://martinsdamientalents.com/",
+        tags: ["Sports", "Talent Management", "Scouting"]
     }
 ];
 
@@ -625,10 +649,10 @@ function initSlider() {
     if (!sliderTrack || !dotsContainer) return;
 
     // Create slides
-    sliderTrack.innerHTML = portfolioProjects.slice(0, 4).map(project => `
+    sliderTrack.innerHTML = portfolioProjects.slice(0, 9).map(project => `
         <div class="slide">
             <div class="slide-image-wrapper">
-                <div class="slide-image" style="background-image: url('${project.image}')" onerror="this.style.backgroundImage='url(${FALLBACK_IMAGE})'"></div>
+                <img class="slide-image" src="${project.image}" alt="" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
             </div>
             <div class="slide-content">
                 <div class="portfolio-tags slide-tags">
@@ -650,7 +674,7 @@ function initSlider() {
     `).join('');
 
     // Create dots
-    const slideCount = Math.min(portfolioProjects.length, 4);
+    const slideCount = Math.min(portfolioProjects.length, 9);
     dotsContainer.innerHTML = Array(slideCount).fill(0).map((_, i) =>
         `<button class="slider-dot ${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Go to slide ${i + 1}"></button>`
     ).join('');
@@ -695,7 +719,7 @@ function initSlider() {
 }
 
 function goToSlide(index) {
-    const slideCount = Math.min(portfolioProjects.length, 4);
+    const slideCount = Math.min(portfolioProjects.length, 9);
     const sliderTrack = document.getElementById('slider-track');
     const dots = document.querySelectorAll('.slider-dot');
 
@@ -933,9 +957,24 @@ function initFloatingButtons() {
     const floatingButtons = document.querySelector('.floating-buttons');
     if (!floatingButtons) return;
 
+    let formControlActive = false;
     const updateVisibility = () => {
-        floatingButtons.classList.toggle('visible', window.scrollY > 240);
+        floatingButtons.classList.toggle('visible', window.scrollY > 240 && !formControlActive);
     };
+
+    document.addEventListener('focusin', (event) => {
+        if (event.target.matches('input, textarea, select')) {
+            formControlActive = true;
+            updateVisibility();
+        }
+    });
+
+    document.addEventListener('focusout', (event) => {
+        if (event.target.matches('input, textarea, select')) {
+            formControlActive = false;
+            updateVisibility();
+        }
+    });
 
     updateVisibility();
     window.addEventListener('scroll', updateVisibility, { passive: true });

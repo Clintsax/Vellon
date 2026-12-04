@@ -6,7 +6,7 @@ This folder is for storing screenshots of client websites.
 
 1. Take a screenshot of the client's website
 2. Save it as `project-1.jpg`, `project-2.jpg`, etc.
-3. Recommended size: 800x500 pixels
+3. Recommended size: 800x500 pixels; WebP is preferred for performance
 4. Supported formats: .jpg, .png, .webp
 
 ## Update Portfolio Data
@@ -30,5 +30,5 @@ const portfolioProjects = [
 ## Notes
 
 - Images without files will show a placeholder
-- First 4 projects appear in the home page slider
+- First 9 projects appear in the home page slider
 - All projects appear on the Portfolio page
