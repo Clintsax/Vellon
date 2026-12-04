@@ -4,6 +4,8 @@
  */
 
 // ==================== INITIALIZATION ====================
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize all modules
     initRouter();
@@ -13,6 +15,13 @@ document.addEventListener('DOMContentLoaded', () => {
     initForms();
     initQuoteCalculator();
     initScrollReveal();
+    initScrollProgress();
+    initFloatingButtons();
+    initCounters();
+    initTiltCards();
+    initMagneticElements();
+    initCursorGlow();
+    initFooterYear();
 
     // Initialize Lucide icons
     if (typeof lucide !== 'undefined') {
@@ -22,27 +31,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ==================== SPA ROUTER ====================
 function initRouter() {
-    // Handle initial route
-    handleRoute();
+    // Handle initial route without covering the first paint with a transition
+    handleRoute(false);
 
     // Listen for hash changes
-    window.addEventListener('hashchange', handleRoute);
-
-    // Handle navigation clicks
-    document.querySelectorAll('a[href^="#"]').forEach(link => {
-        link.addEventListener('click', (e) => {
-            const href = link.getAttribute('href');
-
-            // Check if it's a page navigation (not a scroll anchor)
-            if (href.length > 1 && !href.includes('-section')) {
-                // Let the hash change handle navigation
-                return;
-            }
-        });
-    });
+    window.addEventListener('hashchange', () => handleRoute(true));
 }
 
-function handleRoute() {
+function handleRoute(animate = true) {
     let hash = window.location.hash.slice(1) || 'home';
 
     // Map hash to page
@@ -52,47 +48,57 @@ function handleRoute() {
         hash = 'home';
     }
 
-    navigateToPage(hash);
+    navigateToPage(hash, animate);
 }
 
-function navigateToPage(pageName) {
-    const transition = document.getElementById('page-transition');
+function activatePage(pageName) {
     const pages = document.querySelectorAll('.page');
     const navLinks = document.querySelectorAll('.nav-link');
+
+    // Hide all pages
+    pages.forEach(page => {
+        page.classList.remove('page-active');
+    });
+
+    // Show target page
+    const targetPage = document.getElementById(`page-${pageName}`);
+    if (targetPage) {
+        targetPage.classList.add('page-active');
+    }
+
+    // Update nav active state
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-page') === pageName) {
+            link.classList.add('active');
+        }
+    });
+
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    // Re-initialize icons for the new page
+    if (typeof lucide !== 'undefined') {
+        lucide.createIcons();
+    }
+
+    // Trigger reveal animations
+    triggerRevealAnimations();
+}
+
+function navigateToPage(pageName, animate = true) {
+    const transition = document.getElementById('page-transition');
+
+    if (!animate || prefersReducedMotion || !transition) {
+        activatePage(pageName);
+        return;
+    }
 
     // Start transition
     transition.classList.add('active');
 
     setTimeout(() => {
-        // Hide all pages
-        pages.forEach(page => {
-            page.classList.remove('page-active');
-        });
-
-        // Show target page
-        const targetPage = document.getElementById(`page-${pageName}`);
-        if (targetPage) {
-            targetPage.classList.add('page-active');
-        }
-
-        // Update nav active state
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('data-page') === pageName) {
-                link.classList.add('active');
-            }
-        });
-
-        // Scroll to top
-        window.scrollTo({ top: 0, behavior: 'instant' });
-
-        // Re-initialize icons for the new page
-        if (typeof lucide !== 'undefined') {
-            lucide.createIcons();
-        }
-
-        // Trigger reveal animations
-        triggerRevealAnimations();
+        activatePage(pageName);
 
         // End transition
         setTimeout(() => {
@@ -119,16 +125,36 @@ function initNavigation() {
 
     // Mobile menu toggle
     navToggle.addEventListener('click', () => {
-        navToggle.classList.toggle('active');
-        navMenu.classList.toggle('active');
+        const isOpen = navMenu.classList.toggle('active');
+        navToggle.classList.toggle('active', isOpen);
+        navToggle.setAttribute('aria-expanded', String(isOpen));
     });
 
+    const closeMobileMenu = () => {
+        navToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+        navToggle.setAttribute('aria-expanded', 'false');
+    };
+
     // Close mobile menu on link click
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            navToggle.classList.remove('active');
-            navMenu.classList.remove('active');
-        });
+    document.querySelectorAll('.nav-link, .nav-cta-mobile').forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
+
+    // Close mobile menu with Escape or an outside click
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeMobileMenu();
+    });
+
+    document.addEventListener('click', (event) => {
+        if (!navMenu.classList.contains('active')) return;
+        if (!navMenu.contains(event.target) && !navToggle.contains(event.target)) {
+            closeMobileMenu();
+        }
+    });
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 1024) closeMobileMenu();
     });
 }
 
@@ -141,23 +167,23 @@ const portfolioProjects = [
     {
         id: 1,
         name: "Doncent Electronics",
-        description: "Doncent Electronics is a leading provider of electronic components and solutions in Nigeria.",
+        description: "E-commerce presence for a Nigerian electronics supplier, built to showcase products and simplify customer inquiries.",
         image: "assets/images/portfolio/project-1.png",
         link: "https://doncent.com.ng/",
-        tags: ["Wordpress", "Mysql"]
+        tags: ["WordPress", "MySQL"]
     },
     {
         id: 2,
         name: "LearnZone",
-        description: "A comprehensive educational platform for JAMB preparation, scholarships, university admissions, and academic success.",
+        description: "Education platform for JAMB preparation, scholarships, admissions guidance, and academic success resources.",
         image: "assets/images/portfolio/project-2.png",
-        link: "#",
-        tags: ["Php", "Laravel", "Mysql"]
+        link: "",
+        tags: ["PHP", "Laravel", "MySQL"]
     },
     {
         id: 3,
         name: "LienHms",
-        description: "A fully functional Hospital Management System, for Keeping records on patients records, hospital inventory and management of hospital staffs of hospital.",
+        description: "Hospital management platform for patient records, inventory, staff coordination, and operational visibility.",
         image: "assets/images/portfolio/project-3.png",
         link: "https://lienhms.com/",
         tags: ["Flutter", "Dart", "Firebase"]
@@ -165,31 +191,31 @@ const portfolioProjects = [
     {
         id: 4,
         name: "Moonshine Residence",
-        description: "A fully functional Residential Estate Management System, for Keeping records on residents records, estate inventory and management of estate staffs of estate.",
+        description: "Residential estate management system for resident records, facility operations, and staff coordination.",
         image: "assets/images/portfolio/project-4.png",
         link: "https://themoonshineresidence.com/",
-        tags: ["Laravel", "MySql"]
+        tags: ["Laravel", "MySQL"]
     },
     {
         id: 5,
         name: "Transformers International",
-        description: "A fully functional Church Platform, for Keeping records on church members records, church inventory and management of church staffs of church, prayer requests and more.",
+        description: "Church management platform for member records, inventory, staff coordination, prayer requests, and community operations.",
         image: "assets/images/portfolio/project-5.png",
         link: "https://wethetransformers.org/home",
-        tags: ["Laravel", "MySql","php"]
+        tags: ["Laravel", "MySQL", "PHP"]
     },
     {
         id: 6,
         name: "Heart Afrika",
-        description: "A Cardio Risk assessment webapp using machine learning and artificial intelligence",
+        description: "AI-assisted cardiovascular risk assessment web application built with machine learning.",
         image: "assets/images/portfolio/project-6.png",
         link: "https://heartafrika.xyz/",
-        tags: ["Python", "Flask", "MySql"]
+        tags: ["Python", "Flask", "MySQL"]
     }
 ];
 
 // Fallback image for projects without local images
-const FALLBACK_IMAGE = "https://via.placeholder.com/800x500/0B1C2D/1F8FFF?text=Project+Screenshot";
+const FALLBACK_IMAGE = "assets/images/Logo.png";
 
 // ==================== QUOTE CALCULATOR ====================
 // Pricing configuration in Nigerian Naira (₦)
@@ -559,10 +585,17 @@ function initPortfolio() {
             <div class="portfolio-image">
                 <img src="${project.image}" alt="${project.name} - ${project.description} | VELLON Portfolio Project" loading="lazy" width="800" height="500" onerror="this.src='${FALLBACK_IMAGE}'">
                 <div class="portfolio-overlay">
-                    <a href="${project.link}" target="_blank" rel="noopener noreferrer">
-                        <i data-lucide="external-link"></i>
-                        Visit Site
-                    </a>
+                    ${project.link ? `
+                        <a href="${project.link}" target="_blank" rel="noopener noreferrer">
+                            <i data-lucide="external-link"></i>
+                            Visit Site
+                        </a>
+                    ` : `
+                        <a href="#contact">
+                            <i data-lucide="arrow-right"></i>
+                            Request Details
+                        </a>
+                    `}
                 </div>
             </div>
             <div class="portfolio-content">
@@ -598,11 +631,20 @@ function initSlider() {
                 <div class="slide-image" style="background-image: url('${project.image}')" onerror="this.style.backgroundImage='url(${FALLBACK_IMAGE})'"></div>
             </div>
             <div class="slide-content">
+                <div class="portfolio-tags slide-tags">
+                    ${project.tags.map(tag => `<span class="portfolio-tag">${tag}</span>`).join('')}
+                </div>
                 <h3>${project.name}</h3>
                 <p>${project.description}</p>
-                <a href="${project.link}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-                    View Project
-                </a>
+                ${project.link ? `
+                    <a href="${project.link}" class="btn btn-primary magnetic" target="_blank" rel="noopener noreferrer">
+                        View Project
+                    </a>
+                ` : `
+                    <a href="#contact" class="btn btn-primary magnetic">
+                        Request Details
+                    </a>
+                `}
             </div>
         </div>
     `).join('');
@@ -636,8 +678,17 @@ function initSlider() {
         });
     });
 
-    // Auto-play (optional - uncomment to enable)
-    // startAutoPlay();
+    // Auto-play with pause affordances
+    if (!prefersReducedMotion) {
+        startAutoPlay();
+        const slider = sliderTrack.closest('.portfolio-slider');
+        if (slider) {
+            slider.addEventListener('mouseenter', () => clearInterval(slideInterval));
+            slider.addEventListener('mouseleave', () => startAutoPlay());
+            slider.addEventListener('focusin', () => clearInterval(slideInterval));
+            slider.addEventListener('focusout', () => startAutoPlay());
+        }
+    }
 
     // Touch/Swipe support
     initTouchSwipe(sliderTrack);
@@ -670,6 +721,7 @@ function goToSlide(index) {
 }
 
 function startAutoPlay() {
+    clearInterval(slideInterval);
     slideInterval = setInterval(() => {
         goToSlide(currentSlide + 1);
     }, 5000);
@@ -711,7 +763,7 @@ function initForms() {
     });
 }
 
-function handleFormSubmit(e) {
+async function handleFormSubmit(e) {
     e.preventDefault();
 
     const form = e.target;
@@ -719,7 +771,7 @@ function handleFormSubmit(e) {
     const data = Object.fromEntries(formData);
 
     // Validate form
-    if (!validateForm(data)) {
+    if (!validateForm(form)) {
         showToast('Please fill in all required fields.', 'error');
         return;
     }
@@ -731,36 +783,44 @@ function handleFormSubmit(e) {
     submitBtn.textContent = 'Sending...';
     submitBtn.disabled = true;
 
-    // Simulate form submission (replace with actual API call)
-    setTimeout(() => {
+    try {
+        if (typeof emailjs === 'undefined') {
+            throw new Error('Email service unavailable');
+        }
+
+        await sendContactForm({
+            name: data.name,
+            email: data.email,
+            phone: data.phone,
+            subject: data.subject,
+            message: data.message
+        });
+
+        showToast('Thank you! Your message has been sent.', 'success');
+        form.reset();
+    } catch (error) {
+        console.error('Contact form delivery error:', error);
+
+        const subject = encodeURIComponent(data.subject || 'VELLON project inquiry');
+        const body = encodeURIComponent(`Name: ${data.name}
+Email: ${data.email}
+
+Message:
+${data.message}`);
+        showToast('Opening your email client as a fallback...', 'info');
+        window.location.href = `mailto:support@vellon.com?subject=${subject}&body=${body}`;
+    } finally {
         submitBtn.classList.remove('loading');
         submitBtn.textContent = originalText;
         submitBtn.disabled = false;
-
-        // Show success message
-        showToast('Thank you! Your message has been sent.', 'success');
-
-        // Reset form
-        form.reset();
-    }, 1500);
+    }
 }
 
-function validateForm(data) {
-    // Basic validation
-    for (const key in data) {
-        if (typeof data[key] === 'string' && !data[key].trim()) {
-            return false;
-        }
+function validateForm(form) {
+    if (!form.checkValidity()) {
+        form.reportValidity();
+        return false;
     }
-
-    // Email validation
-    if (data.email) {
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(data.email)) {
-            return false;
-        }
-    }
-
     return true;
 }
 
@@ -774,6 +834,8 @@ function showToast(message, type = 'info') {
     // Create new toast
     const toast = document.createElement('div');
     toast.className = `toast ${type}`;
+    toast.setAttribute('role', type === 'error' ? 'alert' : 'status');
+    toast.setAttribute('aria-live', type === 'error' ? 'assertive' : 'polite');
     toast.textContent = message;
     document.body.appendChild(toast);
 
@@ -795,7 +857,7 @@ function showToast(message, type = 'info') {
 function initScrollReveal() {
     // Add reveal class to elements
     const revealElements = document.querySelectorAll(
-        '.service-card, .value-card, .portfolio-item, .service-detail, .about-col, .contact-item'
+        '.service-card, .value-card, .portfolio-item, .service-detail, .about-col, .contact-item, .problem-card, .process-step, .review-card, .tech-tag, .affiliate-badges span'
     );
 
     revealElements.forEach((el, index) => {
@@ -842,6 +904,182 @@ function isInViewport(element) {
     );
 }
 
+// ==================== ADVANCED INTERACTIONS ====================
+function initScrollProgress() {
+    const progressBar = document.getElementById('scroll-progress');
+    if (!progressBar) return;
+
+    let ticking = false;
+    const updateProgress = () => {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+        ticking = false;
+    };
+
+    const requestUpdate = () => {
+        if (!ticking) {
+            window.requestAnimationFrame(updateProgress);
+            ticking = true;
+        }
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    window.addEventListener('resize', requestUpdate);
+}
+
+function initFloatingButtons() {
+    const floatingButtons = document.querySelector('.floating-buttons');
+    if (!floatingButtons) return;
+
+    const updateVisibility = () => {
+        floatingButtons.classList.toggle('visible', window.scrollY > 240);
+    };
+
+    updateVisibility();
+    window.addEventListener('scroll', updateVisibility, { passive: true });
+}
+
+function initCounters() {
+    const counters = document.querySelectorAll('[data-counter]');
+    if (!counters.length) return;
+
+    const setFinalValue = (counter) => {
+        counter.textContent = counter.dataset.target || '0';
+    };
+
+    if (prefersReducedMotion) {
+        counters.forEach(setFinalValue);
+        return;
+    }
+
+    const animateCounter = (counter) => {
+        const target = parseInt(counter.dataset.target || '0', 10);
+        const duration = 1500;
+        const start = performance.now();
+
+        const tick = (now) => {
+            const elapsed = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - elapsed, 4);
+            counter.textContent = String(Math.round(target * eased));
+
+            if (elapsed < 1) {
+                window.requestAnimationFrame(tick);
+            } else {
+                counter.textContent = String(target);
+            }
+        };
+
+        window.requestAnimationFrame(tick);
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounter(entry.target);
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.45 });
+
+    counters.forEach(counter => observer.observe(counter));
+}
+
+function initTiltCards() {
+    if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+
+    const cards = document.querySelectorAll('.tilt-card, [data-tilt]');
+    cards.forEach(card => {
+        card.addEventListener('mousemove', (event) => {
+            if (window.innerWidth < 900) return;
+
+            const rect = card.getBoundingClientRect();
+            const x = ((event.clientX - rect.left) / rect.width) - 0.5;
+            const y = ((event.clientY - rect.top) / rect.height) - 0.5;
+            const rotateX = (-y * 7).toFixed(2);
+            const rotateY = (x * 9).toFixed(2);
+
+            if (card.hasAttribute('data-tilt')) {
+                card.style.transform = `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            } else {
+                card.style.setProperty('--rx', `${rotateX}deg`);
+                card.style.setProperty('--ry', `${rotateY}deg`);
+            }
+        });
+
+        card.addEventListener('mouseleave', () => {
+            if (card.hasAttribute('data-tilt')) {
+                card.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
+            } else {
+                card.style.setProperty('--rx', '0deg');
+                card.style.setProperty('--ry', '0deg');
+            }
+        });
+    });
+}
+
+function initMagneticElements() {
+    if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+
+    document.querySelectorAll('.magnetic').forEach(element => {
+        element.addEventListener('mousemove', (event) => {
+            const rect = element.getBoundingClientRect();
+            const x = event.clientX - rect.left - (rect.width / 2);
+            const y = event.clientY - rect.top - (rect.height / 2);
+            const strength = element.classList.contains('nav-cta') ? 0.12 : 0.16;
+
+            element.style.setProperty('--mx', `${(x * strength).toFixed(1)}px`);
+            element.style.setProperty('--my', `${(y * strength).toFixed(1)}px`);
+        });
+
+        element.addEventListener('mouseleave', () => {
+            element.style.setProperty('--mx', '0px');
+            element.style.setProperty('--my', '0px');
+        });
+    });
+}
+
+function initCursorGlow() {
+    if (prefersReducedMotion || !window.matchMedia('(pointer: fine)').matches) return;
+
+    const glow = document.createElement('div');
+    glow.className = 'cursor-glow';
+    glow.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(glow);
+
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+
+    window.addEventListener('mousemove', (event) => {
+        targetX = event.clientX;
+        targetY = event.clientY;
+        glow.style.opacity = '1';
+    }, { passive: true });
+
+    document.documentElement.addEventListener('mouseleave', () => {
+        glow.style.opacity = '0';
+    });
+
+    const render = () => {
+        currentX += (targetX - currentX) * 0.12;
+        currentY += (targetY - currentY) * 0.12;
+        glow.style.transform = `translate3d(${currentX - 210}px, ${currentY - 210}px, 0)`;
+        window.requestAnimationFrame(render);
+    };
+
+    window.requestAnimationFrame(render);
+}
+
+function initFooterYear() {
+    const yearTarget = document.getElementById('current-year');
+    if (yearTarget) {
+        yearTarget.textContent = String(new Date().getFullYear());
+    }
+}
+
 // ==================== UTILITY FUNCTIONS ====================
 function debounce(func, wait) {
     let timeout;
@@ -874,6 +1112,8 @@ window.VellonApp = {
     portfolioProjects,
     calculateQuote,
     requestQuote,
+    initScrollReveal,
+    initTiltCards,
     PRICING
 };
 
@@ -931,6 +1171,7 @@ function sendContactForm(formData) {
         sender_name: 'VellonGroup', // Company name
         from_email: formData.email,
         phone: formData.phone || 'Not provided',
+        subject: formData.subject || 'VELLON website inquiry',
         message: formData.message
     });
 }
