@@ -1072,15 +1072,30 @@
                     <div class="quote-calculator-wrapper quote-calculator-full">
                         <form id="quote-calculator-contact" class="quote-calculator">
                             <div class="quote-options">
-                                <div class="form-group">
-                                    <label for="siteTypeContact">Type of Website</label>
-                                    <select name="siteType" id="siteTypeContact">
-                                        <option value="landing">Landing Page - ₦150,000</option>
-                                        <option value="business" selected>Business Website - ₦250,000</option>
-                                        <option value="ecommerce">E-Commerce Store - ₦500,000</option>
-                                        <option value="webapp">Web Application - ₦800,000</option>
-                                        <option value="custom">Custom Solution - ₦1,000,000+</option>
-                                    </select>
+                                <div class="form-group site-type-group">
+                                    <label id="siteTypeContactLabel">Type of Website</label>
+                                    <div class="site-type-options" role="radiogroup" aria-labelledby="siteTypeContactLabel">
+                                        <label class="site-type-option">
+                                            <input type="radio" name="siteType" value="landing">
+                                            <span><strong>Landing Page</strong><small>₦150,000</small></span>
+                                        </label>
+                                        <label class="site-type-option">
+                                            <input type="radio" name="siteType" value="business" checked>
+                                            <span><strong>Business Website</strong><small>₦250,000</small></span>
+                                        </label>
+                                        <label class="site-type-option">
+                                            <input type="radio" name="siteType" value="ecommerce">
+                                            <span><strong>E-Commerce Store</strong><small>₦500,000</small></span>
+                                        </label>
+                                        <label class="site-type-option">
+                                            <input type="radio" name="siteType" value="webapp">
+                                            <span><strong>Web Application</strong><small>₦800,000</small></span>
+                                        </label>
+                                        <label class="site-type-option">
+                                            <input type="radio" name="siteType" value="custom">
+                                            <span><strong>Custom Solution</strong><small>₦1,000,000+</small></span>
+                                        </label>
+                                    </div>
                                 </div>
                                 <div class="form-group">
                                     <label for="numPagesContact">Number of Pages</label>

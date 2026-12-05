@@ -286,7 +286,7 @@ function calculateQuote(formId = 'quote-calculator', resultId = 'quote-result') 
     const form = document.getElementById(formId);
     if (!form) return;
 
-    const siteType = form.querySelector('[name="siteType"]')?.value || 'landing';
+    const siteType = form.querySelector('[name="siteType"]:checked')?.value || form.querySelector('[name="siteType"]')?.value || 'landing';
     const numPages = parseInt(form.querySelector('[name="numPages"]')?.value) || 1;
     const features = Array.from(form.querySelectorAll('[name="features"]:checked')).map(cb => cb.value);
 
@@ -374,7 +374,7 @@ function requestQuote(formId = null) {
         return;
     }
 
-    const siteType = form.querySelector('[name="siteType"]')?.value || 'landing';
+    const siteType = form.querySelector('[name="siteType"]:checked')?.value || form.querySelector('[name="siteType"]')?.value || 'landing';
     const numPages = parseInt(form.querySelector('[name="numPages"]')?.value) || 1;
     const featureKeys = Array.from(form.querySelectorAll('[name="features"]:checked')).map(cb => cb.value);
     const features = featureKeys.map(key => PRICING.features[key]?.name || key);
