@@ -1,0 +1,4 @@
+# Copy this file to .dev.vars for local development.
+# Use long random values. Never commit the real .dev.vars file.
+ADMIN_PASSWORD=replace-with-a-long-admin-password
+SESSION_SECRET=replace-with-a-long-random-session-secret

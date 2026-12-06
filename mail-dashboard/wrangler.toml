@@ -1,0 +1,21 @@
+name = "vellon-mail-dashboard"
+main = "src/index.js"
+compatibility_date = "2026-11-29"
+workers_dev = true
+
+# Cloudflare Email Sending binding. The sender domain must be onboarded in
+# Cloudflare Dashboard -> Email Service -> Email Sending.
+[[send_email]]
+name = "EMAIL"
+remote = true
+# Keep the binding restricted to the configured support sender. If you change
+# MAIL_FROM to another address or domain, update this allowlist to match.
+allowed_sender_addresses = [ "support@vellon.org" ]
+
+[vars]
+# vellon.org is the domain shown as onboarded in the Cloudflare screenshot.
+# If you onboard vellon.com instead, change this to support@vellon.com.
+MAIL_FROM = "support@vellon.org"
+MAIL_FROM_NAME = "VELLON Support"
+SESSION_HOURS = "12"
+MAX_RECIPIENTS = "50"
