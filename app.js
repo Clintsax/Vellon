@@ -235,6 +235,14 @@ const portfolioProjects = [
         image: "assets/images/portfolio/project-9.webp",
         link: "https://martinsdamientalents.com/",
         tags: ["Sports", "Talent Management", "Scouting"]
+    },
+    {
+        id: 10,
+        name: "SMAfrica",
+        description: "Youth-led African health platform connecting communities with quality healthcare through partnerships, digital solutions, outreach programs, and health-system strengthening.",
+        image: "assets/images/portfolio/project-10.webp",
+        link: "https://smafrica.org/",
+        tags: ["Healthcare", "NGO", "Community Impact"]
     }
 ];
 
@@ -649,7 +657,7 @@ function initSlider() {
     if (!sliderTrack || !dotsContainer) return;
 
     // Create slides
-    sliderTrack.innerHTML = portfolioProjects.slice(0, 9).map(project => `
+    sliderTrack.innerHTML = portfolioProjects.map(project => `
         <div class="slide">
             <div class="slide-image-wrapper">
                 <img class="slide-image" src="${project.image}" alt="" loading="eager" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}'">
@@ -674,7 +682,7 @@ function initSlider() {
     `).join('');
 
     // Create dots
-    const slideCount = Math.min(portfolioProjects.length, 9);
+    const slideCount = portfolioProjects.length;
     dotsContainer.innerHTML = Array(slideCount).fill(0).map((_, i) =>
         `<button class="slider-dot ${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Go to slide ${i + 1}"></button>`
     ).join('');
@@ -719,7 +727,7 @@ function initSlider() {
 }
 
 function goToSlide(index) {
-    const slideCount = Math.min(portfolioProjects.length, 9);
+    const slideCount = portfolioProjects.length;
     const sliderTrack = document.getElementById('slider-track');
     const dots = document.querySelectorAll('.slider-dot');
 
